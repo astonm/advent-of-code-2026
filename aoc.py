@@ -22,7 +22,10 @@ class for_day:
     def part(self, level, answer):
         if answer is None:
             return
-        answer = f"{answer}"
+        if type(answer) is tuple:
+            answer = ",".join(f"{x}" for x in answer)
+        else:
+            answer = f"{answer}"
 
         print(f"day {self.day}, level {level}. submit answer {answer}? [Y/n]", end=" ")
         reply = input().lower() or "y"
