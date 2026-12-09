@@ -24,6 +24,8 @@ import json
 from tqdm import tqdm
 from enum import Enum, IntEnum
 from varname import varname
+from types import SimpleNamespace
+
 
 inf = float("inf")
 
