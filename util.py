@@ -26,7 +26,6 @@ from enum import Enum, IntEnum
 from varname import varname
 from types import SimpleNamespace
 
-
 inf = float("inf")
 
 try:
@@ -143,7 +142,7 @@ class Grid:
             deltas = deltas + Grid.DIAGS
 
         out = []
-        for (dx, dy) in deltas:
+        for dx, dy in deltas:
             if 0 <= p[0] + dx < self.width:
                 if 0 <= p[1] + dy < self.height:
                     out.append((p[0] + dx, p[1] + dy))
@@ -300,9 +299,12 @@ class GridN:
                 if (i + 1) % dp == 0:
                     putc("\n")
 
-    def copy(self):
+    def copy(self, deep=True):
         out = GridN()
-        out.g = deepcopy(self.g)
+        if deep:
+            out.g = deepcopy(self.g)
+        else:
+            out.g = self.g.copy()
         out.default = self.default
         out._dim = self._dim
         return out
@@ -431,7 +433,7 @@ def all_factors(n):
     return set(
         reduce(
             list.__add__,
-            ([i, n // i] for i in range(1, int(n ** 0.5) + 1) if n % i == 0),
+            ([i, n // i] for i in range(1, int(n**0.5) + 1) if n % i == 0),
         )
     )
 
